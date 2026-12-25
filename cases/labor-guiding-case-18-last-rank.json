@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "labor-guiding-case-18-last-rank",
+  "status": "inbox",
+  "title": "指导案例18号：中兴通讯（杭州）有限责任公司诉王鹏劳动合同纠纷案",
+  "topicSlug": "layoff-compensation",
+  "ruleId": "",
+  "sector": "labor",
+  "stage": "dispute",
+  "archetype": "unlawful-fee",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "指导案例18号：中兴通讯（杭州）有限责任公司诉王鹏劳动合同纠纷案",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": "2011-12-06"
+  },
+  "claimVsReality": {
+    "claim": "因用人单位作出的辞退、解除劳动合同、减少劳动报酬、计算工作年限等决定发生劳动争议，用人单位承担相应举证责任。最高法指导案例18号进一步明确，绩效",
+    "reality": "绩效等级考核处于末位，不等同于不能胜任工作，不能单凭排名末位解除劳动合同。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "因用人单位作出的辞退、解除劳动合同、减少劳动报酬、计算工作年限等决定发生劳动争议，用人单位承担相应举证责任。最高法指导案例18号进一步明确，绩效考核排名末位不等同于“不能胜任工作”，公司仍要证明符合法定解除条件。",
+      "sourceId": "case-指导案例18号",
+      "locator": "date为原审生效判决日期；issued为最高法指导案例发布日期，官网页面上传日期为2013-11-16。案号（2011）杭滨民初字第885号。"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "绩效等级考核处于末位，不等同于不能胜任工作，不能单凭排名末位解除劳动合同。"
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "thailand-safety-nation-report-1",
+  "status": "inbox",
+  "title": "NationThailand",
+  "topicSlug": "thailand-travel-safety",
+  "ruleId": "",
+  "sector": "safety",
+  "stage": "fulfilling",
+  "archetype": "other",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "NationThailand",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "2026年8月23日，一名中国女游客在曼谷酒店通过手机联系所谓“导游”，随后乘上对方安排的车辆；途中被多人控制、捆绑并向湄索方向带走。她在甘烹碧",
+    "reality": "酒店门口的一次接送，也可能是风险起点。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "2026年8月23日，一名中国女游客在曼谷酒店通过手机联系所谓“导游”，随后乘上对方安排的车辆；途中被多人控制、捆绑并向湄索方向带走。她在甘烹碧附近遇到警方检查点后成功逃脱，泰国警方随后抓获嫌疑人。",
+      "sourceId": "case-nationthailand",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "酒店门口的一次接送，也可能是风险起点。"
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

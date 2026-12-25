@@ -8,6 +8,7 @@ INSERT OR IGNORE INTO schema_migrations VALUES (1, 'consumer content and editori
 INSERT OR IGNORE INTO schema_migrations VALUES (2, 'self-report survey publication');
 INSERT OR IGNORE INTO schema_migrations VALUES (3, 'reviewed consumer portrait and case lessons');
 INSERT OR IGNORE INTO schema_migrations VALUES (4, 'game-first daily 5 challenges and curated packs');
+INSERT OR IGNORE INTO schema_migrations VALUES (5, 'L1 atomic case cards, observable clues and source-anchored facts');
 
 CREATE TABLE portrait_publications (
   id INTEGER PRIMARY KEY CHECK (id=1),
@@ -154,3 +155,43 @@ CREATE TABLE daily_publications (
 
 CREATE INDEX idx_challenges_state ON challenges(state,topic_slug);
 CREATE INDEX idx_daily_packs_state ON daily_packs(state,published_date);
+
+CREATE TABLE case_cards (
+  id TEXT PRIMARY KEY,
+  status TEXT NOT NULL CHECK (status IN ('inbox','extracted','verified','paused','retired')),
+  sector TEXT NOT NULL,
+  stage TEXT NOT NULL CHECK (stage IN ('pre-pay','signing','fulfilling','refund','dispute')),
+  archetype TEXT NOT NULL,
+  polarity TEXT NOT NULL CHECK (polarity IN ('trap','caution','value')),
+  topic_slug TEXT NOT NULL REFERENCES topics(slug),
+  rule_id TEXT,
+  payload TEXT NOT NULL CHECK (json_valid(payload)),
+  FOREIGN KEY (topic_slug,rule_id) REFERENCES authority_rules(topic_slug,id)
+) STRICT;
+
+CREATE TABLE case_card_clues (
+  case_id TEXT NOT NULL REFERENCES case_cards(id),
+  position INTEGER NOT NULL,
+  surface TEXT NOT NULL,
+  where_seen TEXT NOT NULL,
+  check_action TEXT NOT NULL,
+  PRIMARY KEY (case_id,position)
+) STRICT;
+
+CREATE TABLE case_card_facts (
+  case_id TEXT NOT NULL REFERENCES case_cards(id),
+  position INTEGER NOT NULL,
+  fact_text TEXT NOT NULL,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  locator TEXT NOT NULL,
+  PRIMARY KEY (case_id,position)
+) STRICT;
+
+CREATE TABLE case_card_sources (
+  case_id TEXT NOT NULL REFERENCES case_cards(id),
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  position INTEGER NOT NULL,
+  PRIMARY KEY (case_id,source_id)
+) STRICT;
+
+CREATE INDEX idx_case_cards_facets ON case_cards(status,sector,archetype,polarity);

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "labor-xingyu-graduate-rescission-media",
+  "status": "inbox",
+  "title": "凤凰网科技解约应届生的车灯一哥星宇",
+  "topicSlug": "layoff-compensation",
+  "ruleId": "",
+  "sector": "labor",
+  "stage": "dispute",
+  "archetype": "contract-imbalance",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "凤凰网科技解约应届生的车灯一哥星宇",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "凤凰网科技解约应届生的车灯一哥星宇",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "凤凰网科技解约应届生的车灯一哥星宇",
+      "sourceId": "case-凤凰网科技解约应届生的车灯一哥星宇",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

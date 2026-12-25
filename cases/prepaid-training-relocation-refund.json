@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "prepaid-training-relocation-refund",
+  "status": "extracted",
+  "title": "2025年最高法消费典型案例：培训地点变更",
+  "topicSlug": "beauty-hair",
+  "ruleId": "",
+  "sector": "service",
+  "stage": "fulfilling",
+  "archetype": "bait-switch",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "2025年最高法消费典型案例：培训地点变更",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": "2025-03-14"
+  },
+  "claimVsReality": {
+    "claim": "消费者因离家近支付3000元报名舞蹈班。机构停用原教学点，要求改选三个较远地点，消费者因此起诉要求解约退费。",
+    "reality": "法院认为新地点明显增加时间与交通成本，影响就近上课目的，支持解约并判退2473.97元。",
+    "twist": "法院认为新地点明显增加时间与交通成本，影响就近上课目的，支持解约并判退2473.97元。"
+  },
+  "clues": [
+    {
+      "surface": "搬迁",
+      "where": "交易/履约过程",
+      "check": "对照合同、页面留痕与官方规则核实边界"
+    }
+  ],
+  "facts": [
+    {
+      "text": "消费者因离家近支付3000元报名舞蹈班。机构停用原教学点，要求改选三个较远地点，消费者因此起诉要求解约退费。",
+      "sourceId": "case-consumer-training-relocation",
+      "locator": "案例一"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "法院认为新地点明显增加时间与交通成本，影响就近上课目的，支持解约并判退2473.97元。"
+  },
+  "boundary": "轻微不便不足；本案为培训。",
+  "nextTimeSignal": "保留交易页面、合同与沟通截图；核对原文适用前提与边界。",
+  "counterfactual": "",
+  "tags": [
+    "搬迁",
+    "替代门店"
+  ]
+}

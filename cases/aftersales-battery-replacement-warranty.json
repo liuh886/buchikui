@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "aftersales-battery-replacement-warranty",
+  "status": "extracted",
+  "title": "2022年最高法消费典型案例：电池换新",
+  "topicSlug": "after-sales",
+  "ruleId": "",
+  "sector": "appliance",
+  "stage": "dispute",
+  "archetype": "misrepresentation",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "2022年最高法消费典型案例：电池换新",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": "2022-03-15"
+  },
+  "claimVsReality": {
+    "claim": "网店承诺半年内质量问题换新。锂电池使用三个月出问题，商家确认后仅换电芯，仍有故障，消费者要求更换整块电池遭拒。",
+    "reality": "换新按普通理解应为整块电池，并非仅换零件。",
+    "twist": "换新按普通理解应为整块电池，并非仅换零件。"
+  },
+  "clues": [
+    {
+      "surface": "换新",
+      "where": "交易/履约过程",
+      "check": "对照合同、页面留痕与官方规则核实边界"
+    }
+  ],
+  "facts": [
+    {
+      "text": "网店承诺半年内质量问题换新。锂电池使用三个月出问题，商家确认后仅换电芯，仍有故障，消费者要求更换整块电池遭拒。",
+      "sourceId": "case-consumer-battery-replacement",
+      "locator": "案例10"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "换新按普通理解应为整块电池，并非仅换零件。"
+  },
+  "boundary": "须有具体换新承诺和质量问题。",
+  "nextTimeSignal": "保留交易页面、合同与沟通截图；核对原文适用前提与边界。",
+  "counterfactual": "",
+  "tags": [
+    "换新",
+    "承诺"
+  ]
+}

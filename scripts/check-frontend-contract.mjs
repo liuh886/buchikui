@@ -9,6 +9,7 @@ import { buildAuthority } from './build-authority.mjs';
 import { validateCases } from './lib/case-schema.mjs';
 import { unmappedTypes } from './facets.mjs';
 import { loadCorpus, urlIndex } from './lib/corpus.mjs';
+import { loadCaseCards, validateCaseCard } from './lib/case-card-schema.mjs';
 import { portraitAssets, portraitSwBlock } from './lib/portrait-assets.mjs';
 
 const fail = message => { throw new Error(message); };
@@ -317,6 +318,17 @@ const raw = await loadRawCases();
 for (const problem of validateCases(raw.cases, raw.stage)) {
   const at = `CASE schema：${problem.id} ${problem.message}`;
   if (problem.level === 'error') fail(at); else console.warn(`WARN ${at}`);
+}
+
+// L1 原子案例卡 schema：结构与来源引用门禁，以及章节 caseIds 引用完整性。
+const caseCards = await loadCaseCards();
+const caseCardIds = new Set(caseCards.map(card => card.id));
+const topicSet = new Set(cases.map(item => item.slug));
+for (const card of caseCards) validateCaseCard(card, { corpus: corpusRun.corpus, topics: topicSet });
+for (const chapter of raw.cases) {
+  for (const cid of chapter.caseIds || []) {
+    if (!caseCardIds.has(cid)) fail(`章节 ${chapter.slug} 引用了不存在的 caseCard: ${cid}`);
+  }
 }
 
 // 筛选维度靠语料层枚举精确映射；新增法源类型而忘了映射，会静默落进「其他」。

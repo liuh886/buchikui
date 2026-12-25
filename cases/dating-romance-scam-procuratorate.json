@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "dating-romance-scam-procuratorate",
+  "status": "inbox",
+  "title": "最高人民检察院爱情杀猪盘骗局",
+  "topicSlug": "dating-safety",
+  "ruleId": "",
+  "sector": "safety",
+  "stage": "fulfilling",
+  "archetype": "misrepresentation",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "最高人民检察院爱情杀猪盘骗局",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "最高人民检察院爱情杀猪盘骗局",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "最高人民检察院爱情杀猪盘骗局",
+      "sourceId": "case-最高人民检察院爱情杀猪盘骗局",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

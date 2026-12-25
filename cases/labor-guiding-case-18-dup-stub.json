@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "labor-guiding-case-18-dup-stub",
+  "status": "paused",
+  "title": "指导案例18号中兴通讯杭州有限责任公司诉王鹏劳动合同纠纷案",
+  "topicSlug": "layoff-compensation",
+  "ruleId": "",
+  "sector": "labor",
+  "stage": "dispute",
+  "archetype": "other",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "指导案例18号中兴通讯杭州有限责任公司诉王鹏劳动合同纠纷案",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "重复采集条目（见 labor-guiding-case-18-last-rank）",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "指导案例18号中兴通讯杭州有限责任公司诉王鹏劳动合同纠纷案",
+      "sourceId": "case-指导案例18号中兴通讯杭州有限责任公司诉王鹏劳动合同纠纷案",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "已并入 labor-guiding-case-18-last-rank，避免重复引用"
+  },
+  "boundary": "已暂停公开引用，待人工复核。",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": [
+    "重复采集"
+  ]
+}

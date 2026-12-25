@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "qingdao-park-verbal-abuse-police",
+  "status": "inbox",
+  "title": "青岛警方通报海之恋公园辱骂女游客事件",
+  "topicSlug": "qingdao-travel",
+  "ruleId": "",
+  "sector": "tour",
+  "stage": "fulfilling",
+  "archetype": "other",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "青岛警方通报海之恋公园辱骂女游客事件",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "青岛警方通报海之恋公园辱骂女游客事件",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "青岛警方通报海之恋公园辱骂女游客事件",
+      "sourceId": "law-青岛警方通报海之恋公园辱骂女游客事件",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

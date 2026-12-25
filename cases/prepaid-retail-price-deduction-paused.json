@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "prepaid-retail-price-deduction-paused",
+  "status": "paused",
+  "title": "待核验：退卡按门市原价折算实案依据",
+  "topicSlug": "beauty-hair",
+  "ruleId": "",
+  "sector": "service",
+  "stage": "refund",
+  "archetype": "unlawful-fee",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "待核验：退卡按门市原价折算实案依据",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": "2025-03-14"
+  },
+  "claimVsReality": {
+    "claim": "待另查实案：原记录误将2025-03-14最高法预付式消费典型案例四（杨某诉某健康管理公司服务记录举证案）当作“退卡按门市原价倒扣无效”案。",
+    "reality": "待补对应司法裁判；因消费者自身原因或非因消费者原因退卡时的折算区分，现以《法释〔2025〕4号》第十八条、第十九条为准。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "待另查实案：原记录误将2025-03-14最高法预付式消费典型案例四（杨某诉某健康管理公司服务记录举证案）当作“退卡按门市原价倒扣无效”案。",
+      "sourceId": "case-consumer-prepaid-retail-deduction",
+      "locator": "待核验（原注案例四不符）"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "待补对应司法裁判；因消费者自身原因或非因消费者原因退卡时的折算区分，现以《法释〔2025〕4号》第十八条、第十九条为准。"
+  },
+  "boundary": "消费者自身原因解除无违约合同的，商家可主张合理手续费，但不能单方加价倒扣。",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": [
+    "预付卡",
+    "退款折算",
+    "门市原价"
+  ]
+}

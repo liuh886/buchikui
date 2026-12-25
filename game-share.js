@@ -2,18 +2,20 @@
   'use strict';
 
   const C = {
-    paper: '#f7f5ef',
-    card: '#fffdfa',
-    sunken: '#efebe2',
-    ink: '#161616',
-    muted: '#5e5850',
-    line: '#d8d0c3',
-    accent: '#9d201f',
-    hit: '#1f6a4a',
-    hitSoft: '#e4f1ea',
-    miss: '#9d201f',
-    missSoft: '#f9e5e3',
-    pending: '#e2dcd0'
+    paper: '#f4ede0',
+    dot: '#dfd3bc',
+    card: '#fffdf6',
+    sunken: '#efe5d3',
+    ink: '#2a211b',
+    muted: '#5c4f43',
+    line: '#d5c7af',
+    accent: '#c43a2f',
+    hit: '#1e6e4c',
+    hitSoft: '#eaf6ef',
+    miss: '#c43a2f',
+    missSoft: '#fdf0ed',
+    hi: '#fff0a8',
+    pending: '#e8decb'
   };
   const SANS = '"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
   const SERIF = '"Noto Serif SC","Songti SC","SimSun",serif';
@@ -70,11 +72,23 @@
 
     ctx.fillStyle = C.paper;
     ctx.fillRect(0, 0, 1080, 1440);
+    ctx.fillStyle = C.dot;
+    for (let dy = 24; dy < 1440; dy += 36) {
+      for (let dx = 24; dx < 1080; dx += 36) {
+        ctx.beginPath();
+        ctx.arc(dx, dy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.fillStyle = C.line;
+    roundedRect(ctx, 56, 70, 968, 1320, 32);
+    ctx.fill();
 
     ctx.fillStyle = C.card;
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 3;
-    roundedRect(ctx, 56, 56, 968, 1328, 28);
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 4;
+    roundedRect(ctx, 56, 56, 968, 1320, 32);
     ctx.fill();
     ctx.stroke();
 
@@ -150,19 +164,17 @@
     const compY = gridY + 188;
     const imgSrc = companion && companion.image ? `${base || './'}${companion.image.replace(/^\.\//, '')}` : '';
     const img = await loadImage(imgSrc);
-    ctx.fillStyle = C.paper;
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 2;
+    ctx.fillStyle = C.card;
     roundedRect(ctx, 112, compY, 856, 290, 22);
     ctx.fill();
+    ctx.strokeStyle = C.line;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 8]);
     ctx.stroke();
+    ctx.setLineDash([]);
 
     if (img) {
-      ctx.save();
-      roundedRect(ctx, 140, compY + 28, 234, 234, 20);
-      ctx.clip();
-      ctx.drawImage(img, 140, compY + 28, 234, 234);
-      ctx.restore();
+      ctx.drawImage(img, 136, compY + 22, 246, 246);
     }
 
     const textX = img ? 404 : 148;

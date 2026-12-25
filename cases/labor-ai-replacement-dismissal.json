@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "labor-ai-replacement-dismissal",
+  "status": "inbox",
+  "title": "AI替岗能否成辞退理由杭州两级法院",
+  "topicSlug": "layoff-compensation",
+  "ruleId": "",
+  "sector": "labor",
+  "stage": "dispute",
+  "archetype": "contract-imbalance",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "AI替岗能否成辞退理由杭州两级法院",
+    "amount": null,
+    "channel": "杭州市中级人民法院",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "杭州一家公司因引入AI调整岗位，拟将一名员工月薪从2.5万元降至1.5万元；员工拒绝降薪后，公司解除劳动合同。杭州两级法院认为，企业主动进行技术",
+    "reality": "AI能替岗，不等于公司可以直接降薪解约。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "杭州一家公司因引入AI调整岗位，拟将一名员工月薪从2.5万元降至1.5万元；员工拒绝降薪后，公司解除劳动合同。杭州两级法院认为，企业主动进行技术升级并不当然意味着劳动合同已经无法履行，最终认定公司违法解除。",
+      "sourceId": "case-ai替岗能否成辞退理由杭州两级法院",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "AI能替岗，不等于公司可以直接降薪解约。"
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "rental-private-car-downtime-denied-xq",
+  "status": "inbox",
+  "title": "兴庆区人民法院私家车外租牟利非营运车辆停运损失未获支持",
+  "topicSlug": "rental",
+  "ruleId": "",
+  "sector": "rental",
+  "stage": "dispute",
+  "archetype": "unlawful-fee",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "兴庆区人民法院私家车外租牟利非营运车辆停运损失未获支持",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "兴庆区人民法院私家车外租牟利非营运车辆停运损失未获支持",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "兴庆区人民法院私家车外租牟利非营运车辆停运损失未获支持",
+      "sourceId": "law-兴庆区人民法院私家车外租牟利非营运车辆停运损失未获支持",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

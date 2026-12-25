@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { challengeSourceProblems, challengeSourceLabel, sourceTitle } from './corpus.mjs';
 import { portraitAssetPathSync } from './portrait-content.mjs';
+import { uniqueCaseSourceIds } from './case-card-schema.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -158,12 +159,57 @@ export function packRevision(pack, challenges) {
   ]).slice(0, 20);
 }
 
-export function populateChallengeTables(db, seed, { corpus, topics, ruleMap, companions }) {
+export function hydrateChallenge(raw, caseCardMap = new Map()) {
+  if (!raw?.caseCardId) return raw;
+  const card = caseCardMap.get(raw.caseCardId);
+  if (!card) throw new Error(`${raw.id || 'challenge'}: 引用的 caseCardId 不存在 (${raw.caseCardId})`);
+  if (raw.state === 'approved' && card.status !== 'verified') {
+    throw new Error(`${raw.id}: 已批准关卡引用的 caseCard (${card.id}) 状态必须是 verified，当前为 ${card.status}`);
+  }
+  const derivedLocators = (card.facts || []).map(f => f.locator).filter(Boolean).join('；');
+  const derivedFacts = (card.facts || []).map(f => f.text).filter(Boolean).join(' ');
+  return {
+    ...raw,
+    caseSlug: raw.caseSlug ?? card.topicSlug,
+    ruleId: raw.ruleId ?? (card.ruleId || ''),
+    sourceIds: raw.sourceIds !== undefined ? raw.sourceIds : uniqueCaseSourceIds(card),
+    observableClues: raw.observableClues !== undefined ? raw.observableClues : (card.clues || []).map(item => item.surface),
+    revealSteps: {
+      twist: raw.revealSteps?.twist !== undefined ? raw.revealSteps.twist : (card.claimVsReality?.twist || ''),
+      factDetail: raw.revealSteps?.factDetail !== undefined ? raw.revealSteps.factDetail : derivedFacts,
+      scope: raw.revealSteps?.scope !== undefined ? raw.revealSteps.scope : (card.boundary || '')
+    },
+    nextTimeSignal: raw.nextTimeSignal !== undefined ? raw.nextTimeSignal : (card.nextTimeSignal || ''),
+    counterfactual: raw.counterfactual !== undefined ? raw.counterfactual : (card.counterfactual || ''),
+    evidence: {
+      locator: raw.evidence?.locator !== undefined ? raw.evidence.locator : derivedLocators,
+      verifiedAt: raw.evidence?.verifiedAt !== undefined ? raw.evidence.verifiedAt : (card.review?.reviewedAt || ''),
+      validUntil: raw.evidence?.validUntil || '',
+      sourceNote: raw.evidence?.sourceNote || ''
+    },
+    review: raw.review !== undefined ? raw.review : card.review,
+    cardVisual: {
+      style: raw.cardVisual?.style || card.cardHint?.style || 'receipt',
+      stamp: raw.cardVisual?.stamp ?? (card.cardHint?.stamp || ''),
+      note: raw.cardVisual?.note ?? (card.cardHint?.note || ''),
+      badge: raw.cardVisual?.badge || '',
+      compare: raw.cardVisual?.compare || '',
+      amount: raw.cardVisual?.amount || card.snapshot?.amount?.display || '',
+      sector: card.sector,
+      archetype: card.archetype,
+      polarity: card.polarity,
+      outcomeSummary: card.outcome?.summary || ''
+    }
+  };
+}
+
+export function populateChallengeTables(db, seed, { corpus, topics, ruleMap, companions, caseCardMap = new Map() }) {
   const challengeMap = new Map();
   const insertChallenge = db.prepare('INSERT INTO challenges VALUES (?,?,?,?,?,?,?,?)');
   const insertSourceLink = db.prepare('INSERT INTO challenge_sources VALUES (?,?,?)');
 
-  for (const c of seed.challenges || []) {
+  for (const raw of seed.challenges || []) {
+    const c = hydrateChallenge(raw, caseCardMap);
     if (challengeMap.has(c.id)) throw new Error(`关卡重复 id：${c.id}`);
     validateChallengeRecord(c, { corpus, topics, ruleMap, companions });
     challengeMap.set(c.id, c);
@@ -253,9 +299,11 @@ export function publicDailyContent(db, packsConfig, portraitConfig, resolveAsset
         levelRole: c.levelRole,
         roleLabel: c.roleLabel,
         caseSlug: c.caseSlug,
+        caseCardId: c.caseCardId || '',
         caseTitle: topicRows.get(c.caseSlug) || c.caseSlug,
         ruleId: c.ruleId || '',
         companionId: c.companionId,
+        cardVisual: c.cardVisual || null,
         productSnapshot: c.productSnapshot,
         goal: c.goal,
         observableClues: c.observableClues,

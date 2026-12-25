@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "labor-workload-escalation-dismissal",
+  "status": "inbox",
+  "title": "恶意增加工作量后以不服从管理辞退",
+  "topicSlug": "layoff-compensation",
+  "ruleId": "",
+  "sector": "labor",
+  "stage": "dispute",
+  "archetype": "contract-imbalance",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "恶意增加工作量后以不服从管理辞退",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "恶意增加工作量后以不服从管理辞退",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "恶意增加工作量后以不服从管理辞退",
+      "sourceId": "case-恶意增加工作量后以不服从管理辞退",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

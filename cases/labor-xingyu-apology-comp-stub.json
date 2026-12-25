@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "labor-xingyu-apology-comp-stub",
+  "status": "paused",
+  "title": "星宇股份2026年8月27日致歉与补偿方案",
+  "topicSlug": "layoff-compensation",
+  "ruleId": "",
+  "sector": "labor",
+  "stage": "dispute",
+  "archetype": "other",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "星宇股份2026年8月27日致歉与补偿方案",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "重复采集条目（见 labor-xingyu-apology-comp）",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "星宇股份2026年8月27日致歉与补偿方案",
+      "sourceId": "case-星宇股份2026年8月27日致歉与补偿方案",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "已并入 labor-xingyu-apology-comp，避免重复引用"
+  },
+  "boundary": "已暂停公开引用，待人工复核。",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": [
+    "重复采集"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "prepaid-merchant-record-burden",
+  "status": "extracted",
+  "title": "2025年最高法消费典型案例：预付消费流水",
+  "topicSlug": "beauty-hair",
+  "ruleId": "",
+  "sector": "service",
+  "stage": "dispute",
+  "archetype": "contract-imbalance",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "2025年最高法消费典型案例：预付消费流水",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": "2025-03-14"
+  },
+  "claimVsReality": {
+    "claim": "美疗店掌握消费流水却不完整提交，双方余额争议。",
+    "reality": "法院结合支付及部分消费证据酌定退款。",
+    "twist": "法院结合支付及部分消费证据酌定退款。"
+  },
+  "clues": [
+    {
+      "surface": "消费记录",
+      "where": "交易/履约过程",
+      "check": "对照合同、页面留痕与官方规则核实边界"
+    }
+  ],
+  "facts": [
+    {
+      "text": "美疗店掌握消费流水却不完整提交，双方余额争议。",
+      "sourceId": "case-consumer-prepaid-records",
+      "locator": "案例四"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "法院结合支付及部分消费证据酌定退款。"
+  },
+  "boundary": "不是消费者主张多少都须照退。",
+  "nextTimeSignal": "保留交易页面、合同与沟通截图；核对原文适用前提与边界。",
+  "counterfactual": "",
+  "tags": [
+    "消费记录",
+    "举证"
+  ]
+}

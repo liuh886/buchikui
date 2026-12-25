@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "thailand-safety-border-trafficking",
+  "status": "inbox",
+  "title": "TATRoyalThaiPolice四名中国公民经泰国被带往缅甸",
+  "topicSlug": "thailand-travel-safety",
+  "ruleId": "",
+  "sector": "safety",
+  "stage": "fulfilling",
+  "archetype": "other",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "TATRoyalThaiPolice四名中国公民经泰国被带往缅甸",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "TATRoyalThaiPolice四名中国公民经泰国被带往缅甸",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "TATRoyalThaiPolice四名中国公民经泰国被带往缅甸",
+      "sourceId": "case-tatroyalthaipolice四名中国公民经泰国被带往缅甸",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

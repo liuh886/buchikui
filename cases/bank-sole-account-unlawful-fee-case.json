@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "bank-sole-account-unlawful-fee-case",
+  "status": "inbox",
+  "title": "违规收取个人客户唯一账户小额账户管理费和年费典型案例",
+  "topicSlug": "bank-small-account-fee",
+  "ruleId": "",
+  "sector": "banking",
+  "stage": "dispute",
+  "archetype": "unlawful-fee",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "违规收取个人客户唯一账户小额账户管理费和年费典型案例",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "监管部门已将个人客户唯一账户仍被收取年费和小额账户管理费列为违规收费。银行还应建立收费投诉登记、调查、处理和答复机制。",
+    "reality": "“系统自动扣”不是收费依据。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "监管部门已将个人客户唯一账户仍被收取年费和小额账户管理费列为违规收费。银行还应建立收费投诉登记、调查、处理和答复机制。",
+      "sourceId": "law-违规收取个人客户唯一账户小额账户管理费和年费典型案例",
+      "locator": "由链接登记补入，待人工核对类型、发布机关与施行日期。被 2 处引用。"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "“系统自动扣”不是收费依据。"
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

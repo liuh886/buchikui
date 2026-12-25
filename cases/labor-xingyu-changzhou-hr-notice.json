@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "labor-xingyu-changzhou-hr-notice",
+  "status": "inbox",
+  "title": "常州市人社局关于星宇股份解聘应届毕业生情况通报新华社江苏转发",
+  "topicSlug": "layoff-compensation",
+  "ruleId": "",
+  "sector": "labor",
+  "stage": "dispute",
+  "archetype": "contract-imbalance",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "常州市人社局关于星宇股份解聘应届毕业生情况通报新华社江苏转发",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "常州市人社局关于星宇股份解聘应届毕业生情况通报新华社江苏转发",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "常州市人社局关于星宇股份解聘应届毕业生情况通报新华社江苏转发",
+      "sourceId": "law-常州市人社局关于星宇股份解聘应届毕业生情况通报新华社江苏转发",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

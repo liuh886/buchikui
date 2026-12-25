@@ -16,14 +16,20 @@ export function normalizeSiteUrl(raw=process.env.SITE_URL||DEFAULT_SITE){
 export const SITE=normalizeSiteUrl();
 export const BASE_PATH=`${new URL(SITE).pathname.replace(/\/$/,'')}/`;
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-export const CASES_DIR='editorial/cases';
+export const CASES_DIR='editorial/chapters';
 
-/** CASE 数据文件 = editorial/cases/ 下全部文件（一个 CASE 一个，文件名即 slug）+ 处境映射。
- *  加一个 CASE 就是加一个文件，不需要改任何清单。 */
+/** 专题章节数据文件 = editorial/chapters/ 下全部纯 JSON（文件名即 slug）+ 处境映射。
+ *  加一个章节就是加一个 JSON 文件，不需要改任何清单。 */
 export async function listDataFiles(){
   const dir=path.join(root,CASES_DIR);
-  const files=(await readdir(dir)).filter(name=>name.endsWith('.js')).sort().map(name=>`${CASES_DIR}/${name}`);
+  const files=(await readdir(dir)).filter(name=>name.endsWith('.json')).sort().map(name=>`${CASES_DIR}/${name}`);
   return [...files,'case-facets.js'];
+}
+
+export async function loadChapterFiles(){
+  const dir=path.join(root,CASES_DIR);
+  const names=(await readdir(dir)).filter(name=>name.endsWith('.json')).sort();
+  return Promise.all(names.map(async name=>JSON.parse(await readFile(path.join(dir,name),'utf8'))));
 }
 
 /** @deprecated 同步读取会拿不到 glob 结果；请用 await listDataFiles() */
@@ -63,21 +69,20 @@ async function resolveSources(cases){
 
 /** 编辑层原始数据（sources 仍是 sourceId，未解析）。schema 校验用这个。 */
 export async function loadRawCases(){
-  const runtime=await loadSandbox(await listDataFiles());
-  return {cases:runtime.BUCHIKUI_CASES,stage:runtime.BUCHIKUI_FACET_STAGE||{}};
+  const [cases,runtime]=await Promise.all([loadChapterFiles(),loadSandbox(['case-facets.js'])]);
+  return {cases,stage:runtime.BUCHIKUI_FACET_STAGE||{}};
 }
 
 export async function loadCases(){
-  const runtime=await loadSandbox(await listDataFiles());
-  return resolveSources(runtime.BUCHIKUI_CASES);
+  return resolveSources(await loadChapterFiles());
 }
 
 let runtimePromise=null;
 export async function loadRuntime(){
   if(!runtimePromise) runtimePromise=(async()=>{
-    const runtime=await loadSandbox([...(await listDataFiles()),...RENDER_FILES]);
+    const [rawCases,runtime]=await Promise.all([loadChapterFiles(),loadSandbox(['case-facets.js',...RENDER_FILES])]);
     return {
-      cases:await resolveSources(runtime.BUCHIKUI_CASES),
+      cases:await resolveSources(rawCases),
       render:runtime.BuchikuiRender,
       authority:runtime.BuchikuiAuthority,
       scenarios:runtime.BuchikuiSurvey,

@@ -68,6 +68,9 @@ def main():
             browser = p.chromium.launch(channel='msedge', headless=True)
 
             # 1. Responsive checks across 390x844, 390x666, 320x640, 1365x900 + full 5/5 flow
+            shot_dir = Path(os.environ.get('DAILY_SCREENSHOT_DIR', '')) if os.environ.get('DAILY_SCREENSHOT_DIR') else None
+            if shot_dir:
+                shot_dir.mkdir(parents=True, exist_ok=True)
             for vw, vh in [(390, 844), (390, 666), (320, 640), (1365, 900)]:
                 ctx = browser.new_context(viewport={'width': vw, 'height': vh}, reduced_motion='reduce')
                 pg = ctx.new_page()
@@ -75,10 +78,23 @@ def main():
                 pg.goto(BASE_URL, wait_until='networkidle')
                 expect(pg.locator('.daily-stage-card')).to_be_visible()
                 assert '你是否遭遇过：' not in pg.content(), 'Survey prefix leaked onto homepage'
-                assert '决定前可确认的线索' not in pg.content(), 'Clue hint block should not render on play card'
+                assert '核验 ' not in pg.locator('.daily-stage-card').inner_text(), 'Audit metadata leaked onto play card'
+                assert '先做判断' not in pg.content(), 'Verbose instruction leaked onto play card'
                 assert pg.locator('.daily-clues').count() == 0, 'Clue container should not render on play card'
+                mascot_ok = pg.evaluate('''() => {
+                  const img = document.querySelector('.daily-mascot img');
+                  return Boolean(img && img.complete && img.naturalWidth > 0);
+                }''')
+                assert mascot_ok, f'Mascot image missing on play card ({vw}x{vh})'
+                visible_chars = pg.evaluate('''() => {
+                  const card = document.querySelector('.daily-stage-card');
+                  return card ? card.innerText.replace(/\\s+/g, '').length : 999;
+                }''')
+                assert visible_chars <= 95, f'Play card too wordy ({vw}x{vh}): {visible_chars} chars'
                 assert_no_overflow(pg, f'home {vw}x{vh}')
                 assert_hit_targets(pg, ['.daily-choice-btn'])
+                if shot_dir and vw in (390, 320, 1365) and vh in (844, 640, 900):
+                    pg.screenshot(path=str(shot_dir / f'play-l1-{vw}x{vh}.png'), full_page=False)
                 ctx.close()
 
             # 2. Full 5/5 run on 390x844 (keyboard + click + 2-stage reveal + share card PNG + library nav)
@@ -89,13 +105,19 @@ def main():
 
             page.goto(BASE_URL, wait_until='networkidle')
             for idx, ans in enumerate(expected_answers):
-                expect(page.locator('.daily-role-pill')).to_contain_text(f'第 {idx + 1} / 5 关')
+                expect(page.locator('.daily-step-count')).to_contain_text(f'{idx + 1} / 5')
+                if shot_dir and idx in (1, 2, 3, 4):
+                    page.wait_for_timeout(320)
+                    page.screenshot(path=str(shot_dir / f'play-l{idx + 1}-390x844.png'), full_page=False)
                 if idx == 1:
                     page.keyboard.press('ArrowRight' if ans == 'yes' else 'ArrowLeft')
                 else:
                     page.locator(f'[data-choice="{ans}"]').click()
                 expect(page.locator('.daily-reveal-box.is-hit')).to_be_visible()
-                expect(page.locator('.daily-expand-btn')).to_be_visible()
+                if shot_dir and idx == 0:
+                    page.wait_for_timeout(320)
+                    page.screenshot(path=str(shot_dir / 'reveal-l1-beat1-390x844.png'), full_page=False)
+                expect(page.locator('[data-action="expand-reveal"]')).to_be_visible()
                 page.locator('[data-action="expand-reveal"]').click()
                 expect(page.locator('.daily-reveal-stage2')).to_be_visible()
                 assert_no_overflow(page, f'reveal L{idx + 1}')
@@ -103,9 +125,9 @@ def main():
                 # Back-level read-only check on level 2
                 if idx == 1:
                     page.locator('[data-action="prev-level"]').click()
-                    expect(page.locator('.daily-role-pill')).to_contain_text('第 1 / 5 关')
+                    expect(page.locator('.daily-step-count')).to_contain_text('1 / 5')
                     page.locator('[data-action="next-step"]').click()
-                    expect(page.locator('.daily-role-pill')).to_contain_text('第 2 / 5 关')
+                    expect(page.locator('.daily-step-count')).to_contain_text('2 / 5')
 
                 page.locator('[data-action="next-step"]').click()
 
@@ -114,6 +136,8 @@ def main():
             assert '仅作本期通关纪念与分享装饰' not in page.content(), 'Companion boilerplate note should not render'
             assert_no_overflow(page, 'result 390x844')
             assert_hit_targets(page, ['.daily-result-actions .daily-btn', '.daily-clue-submit .daily-btn'])
+            if shot_dir:
+                page.screenshot(path=str(shot_dir / 'result-390x844.png'), full_page=False)
 
             # Companion image must actually load
             img_ok = page.evaluate('''() => {
@@ -160,7 +184,7 @@ def main():
 
             # Reload after L2 and confirm frontier resumes cleanly at L3
             p2.reload(wait_until='networkidle')
-            expect(p2.locator('.daily-role-pill')).to_contain_text('第 3 / 5 关')
+            expect(p2.locator('.daily-step-count')).to_contain_text('3 / 5')
 
             for idx in range(2, 5):
                 wrong = 'yes' if expected_answers[idx] == 'no' else 'no'

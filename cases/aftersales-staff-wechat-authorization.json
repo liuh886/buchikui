@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "aftersales-staff-wechat-authorization",
+  "status": "extracted",
+  "title": "2022年最高法消费典型案例：客服站外收款",
+  "topicSlug": "after-sales",
+  "ruleId": "",
+  "sector": "retail",
+  "stage": "fulfilling",
+  "archetype": "unauthorized-charge",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "2022年最高法消费典型案例：客服站外收款",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": "2022-03-15"
+  },
+  "claimVsReality": {
+    "claim": "店铺客服因付款限额用微信收部分书款，变更订单后余款未退。",
+    "reality": "属客服职权内交易，支持要求书店退还余款。",
+    "twist": "属客服职权内交易，支持要求书店退还余款。"
+  },
+  "clues": [
+    {
+      "surface": "客服",
+      "where": "交易/履约过程",
+      "check": "对照合同、页面留痕与官方规则核实边界"
+    }
+  ],
+  "facts": [
+    {
+      "text": "店铺客服因付款限额用微信收部分书款，变更订单后余款未退。",
+      "sourceId": "case-consumer-staff-wechat",
+      "locator": "案例7"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "属客服职权内交易，支持要求书店退还余款。"
+  },
+  "boundary": "不表示站外转账安全，冒充客服另论。",
+  "nextTimeSignal": "保留交易页面、合同与沟通截图；核对原文适用前提与边界。",
+  "counterfactual": "",
+  "tags": [
+    "客服",
+    "站外收款"
+  ]
+}

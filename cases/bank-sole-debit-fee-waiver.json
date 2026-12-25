@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "bank-sole-debit-fee-waiver",
+  "status": "verified",
+  "title": "本行唯一普通借记卡依法免年费与小额管理费",
+  "topicSlug": "bank-small-account-fee",
+  "ruleId": "fee-waiver",
+  "sector": "banking",
+  "stage": "pre-pay",
+  "archetype": "free-rule-entitlement",
+  "polarity": "value",
+  "snapshot": {
+    "item": "工商银行名下唯一普通人民币活期借记卡",
+    "amount": {
+      "value": 0,
+      "currency": "CNY",
+      "display": "余额 ¥180 · 费用 ¥0"
+    },
+    "channel": "商业银行个人账户",
+    "date": "2017-08-01"
+  },
+  "claimVsReality": {
+    "claim": "营销弹窗称余额不足 300 元会按季扣管理费，建议花钱升级",
+    "reality": "2017 年 8 月起唯一普通人民币借记卡依规主动免年费与小额管理费",
+    "twist": "唯一普通借记卡依规免年费和小额管理费，0 元。"
+  },
+  "clues": [
+    {
+      "surface": "该行名下只有这 1 张普通人民币借记卡（不含信用卡、贵宾账户）",
+      "where": "个人账户列表",
+      "check": "核对是否属本行唯一普通账户"
+    },
+    {
+      "surface": "发改价格规〔2017〕1250号第三条已要求商业银行主动减免",
+      "where": "监管规范性文件",
+      "check": "拒绝为避免 3 元/季管理费而购买付费升级包"
+    }
+  ],
+  "facts": [
+    {
+      "text": "国家发改委、中国银监会《发改价格规〔2017〕1250号》第三项自 2017-08-01 起规定：客户未申请指定时，商业银行应主动对其在本行开立的唯一账户（不含信用卡、贵宾账户）免收年费和账户管理费。",
+      "sourceId": "law-国家发展改革委中国银监会发改价格规20171250号",
+      "locator": "发改价格规〔2017〕1250号第三项"
+    },
+    {
+      "text": "工商银行 2006-03-20 通告确曾对日均余额不足 300 元的小额个人活期存款账户按 3 元/季收费，但须与 2017 年主动免收新规合并理解。",
+      "sourceId": "reference-工商银行小额账户服务费价目标准",
+      "locator": "工行 2006-03-20 通告一（一）"
+    }
+  ],
+  "outcome": {
+    "kind": "rule-entitlement",
+    "amount": {
+      "value": 0,
+      "currency": "CNY",
+      "display": "¥0 / 年"
+    },
+    "summary": "唯一普通人民币借记卡依法主动免收年费与管理费"
+  },
+  "boundary": "仅覆盖境内人民币业务中每个行名下的唯一（或指定）普通个人账户；同一银行持有多张卡且未指定时，其余账户仍可能按公示扣费。",
+  "nextTimeSignal": "在同一银行只留一张普通借记卡作零钱卡无需花钱升级；若有多张卡，到 App 或网点指定一张免费账户即可。",
+  "counterfactual": "若题干条件改为同一银行已有两张普通卡且本卡非指定免费卡，则可能按 3 元/季扣费；在给定“唯一普通人民币借记卡”条件下留用即可享 0 元费用。",
+  "cardHint": {
+    "style": "bank-slip",
+    "stamp": "推销升级包",
+    "note": "称不满 ¥300 扣管理费"
+  },
+  "tags": ["银行卡", "账户管理费", "法定减免"],
+  "review": {
+    "reviewer": "editorial-audit",
+    "reviewedAt": "2026-11-15",
+    "blindTestNote": "已重新访问 ndrc.gov.cn 与 icbc.com.cn 验证 HTTP 200 及条款原文，口径准确无夸大。"
+  }
+}

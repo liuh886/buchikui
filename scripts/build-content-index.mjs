@@ -44,7 +44,7 @@ export async function buildContentIndex() {
 
 > 状态：编辑目录（**生成文件**，不要手改）
 > 生成：\`node scripts/build-content-index.mjs\`；\`node scripts/check-frontend-contract.mjs\` 会拦截漂移。
-> 数据来源：\`editorial/cases/*.js\`（由 \`scripts/prerender-cases.mjs\` 的 \`listDataFiles()\` 自动发现）与 \`legal-updates.js\`。
+> 数据来源：\`editorial/chapters/*.json\`（由 \`scripts/prerender-cases.mjs\` 的 \`listDataFiles()\` 自动发现）与 \`legal-updates.js\`。
 
 共 ${rows.length} 个 CASE。「现实问题」取自各 CASE 的 \`meta.question\`，「依据类型」按 \`scripts/facets.mjs\`
 的六档归并，「最近更新」取自 CASE 的 \`updated\`。分类沿用 \`render-cases.js\` 的 \`CATEGORIES\`。

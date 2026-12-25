@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "subscription-auto-renewal-notice",
+  "status": "extracted",
+  "title": "2026年最高法消费典型案例：续费提醒",
+  "topicSlug": "after-sales",
+  "ruleId": "",
+  "sector": "platform",
+  "stage": "pre-pay",
+  "archetype": "hidden-exception",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "2026年最高法消费典型案例：续费提醒",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": "2026-03-15"
+  },
+  "claimVsReality": {
+    "claim": "续费站内提醒难找、混广告，短信失败后未再提醒。",
+    "reality": "认定未充分提醒；诉中退款后另判利息损失。",
+    "twist": "认定未充分提醒；诉中退款后另判利息损失。"
+  },
+  "clues": [
+    {
+      "surface": "自动续费",
+      "where": "交易/履约过程",
+      "check": "对照合同、页面留痕与官方规则核实边界"
+    }
+  ],
+  "facts": [
+    {
+      "text": "续费站内提醒难找、混广告，短信失败后未再提醒。",
+      "sourceId": "case-consumer-renewal-notice",
+      "locator": "案例1"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "认定未充分提醒；诉中退款后另判利息损失。"
+  },
+  "boundary": "未读消息不自动等于违法。",
+  "nextTimeSignal": "保留交易页面、合同与沟通截图；核对原文适用前提与边界。",
+  "counterfactual": "",
+  "tags": [
+    "自动续费",
+    "提示"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "thailand-safety-abduction-escape",
+  "status": "inbox",
+  "title": "NationThailandChinesewomanescapesallegedabduction",
+  "topicSlug": "thailand-travel-safety",
+  "ruleId": "",
+  "sector": "safety",
+  "stage": "fulfilling",
+  "archetype": "other",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "NationThailandChinesewomanescapesallegedabduction",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "NationThailandChinesewomanescapesallegedabduction",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "NationThailandChinesewomanescapesallegedabduction",
+      "sourceId": "case-nationthailandchinesewomanescapesallegedabduction",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "ridehail-four-layer-subcontract-fee",
+  "status": "inbox",
+  "title": "四川法治报一单四转抽成逾三成网约车层层转包乱象亟待法治规范",
+  "topicSlug": "transport-platform-layered-fees",
+  "ruleId": "",
+  "sector": "platform",
+  "stage": "fulfilling",
+  "archetype": "unlawful-fee",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "四川法治报一单四转抽成逾三成网约车层层转包乱象亟待法治规范",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "四川法治报一单四转抽成逾三成网约车层层转包乱象亟待法治规范",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "四川法治报一单四转抽成逾三成网约车层层转包乱象亟待法治规范",
+      "sourceId": "case-四川法治报一单四转抽成逾三成网约车层层转包乱象亟待法治规范",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

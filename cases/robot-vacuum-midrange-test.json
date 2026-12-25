@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "robot-vacuum-midrange-test",
+  "status": "verified",
+  "title": "消协实测：1999 元扫地机核心项四至五星",
+  "topicSlug": "after-sales",
+  "ruleId": "",
+  "sector": "appliance",
+  "stage": "pre-pay",
+  "archetype": "value-underpriced",
+  "polarity": "value",
+  "snapshot": {
+    "item": "米家扫地机器人 DIO1CN（消协送检样机）",
+    "amount": {
+      "value": 1999,
+      "currency": "CNY",
+      "display": "¥1,999"
+    },
+    "channel": "官方比较试验网购送检",
+    "date": "2026-03-17"
+  },
+  "claimVsReality": {
+    "claim": "旗舰机卖 4,299 元，常见直觉是“贵一倍才靠谱”",
+    "reality": "官方盲测证实 1,999 元中端样机多个核心项目获四星或五星",
+    "twist": "消协盲测：1,999 元核心清洁同样四到五星。"
+  },
+  "clues": [
+    {
+      "surface": "北京市消协 2026-03-17 公开报告：价格与单项性能并非绝对对应",
+      "where": "消协比较试验报告",
+      "check": "对照硬地板吸尘、拖地、自清洁等个人核心指标星级"
+    },
+    {
+      "surface": "预算上限 2,500 元，核心需求为日常吸尘拖地与自清洁",
+      "where": "个人购买目标",
+      "check": "避免为超预算旗舰溢价买单"
+    }
+  ],
+  "facts": [
+    {
+      "text": "北京市消费者协会 2026-03-17 公布 20 款扫地机器人比较试验（1,999–4,299 元，依据 QB/T 4833-2023 测 7 项指标）：全部 20 款拖地清洁均达 70 分以上良好级；1,999 元的米家 DIO1CN 在多个核心项目获四星或五星，4,299 元的追觅 RLS46CE 在多项核心指标获五星。",
+      "sourceId": "reference-北京市消协扫地机器人比较试验2026",
+      "locator": "北京市消协比较试验“对照数据，按需购买”一节"
+    }
+  ],
+  "outcome": {
+    "kind": "confirmed-value",
+    "amount": {
+      "value": 1999,
+      "currency": "CNY",
+      "display": "¥1,999"
+    },
+    "summary": "多个核心项目获四星或五星评价"
+  },
+  "boundary": "仅代表 2026 年 3 月送检的 20 款样机在实验室标准下的评测表现，不代表品牌全系质量或长期售后耐用度担保。",
+  "nextTimeSignal": "买高单价家电前先搜省市消协当年的“比较试验报告”，按自己最在乎的两三项星级买单，不必唯顶配价格论。",
+  "counterfactual": "若预算不限且要求全部 7 项指标均拿五星，则可另看 4,299 元样机；在限定 2,500 元核心清洁目标下，选择 1,999 元经实测四至五星的样机有唯一可核验答案。",
+  "cardHint": {
+    "style": "price-tag",
+    "stamp": "实测 4–5★",
+    "note": "同场旗舰 ¥4,299"
+  },
+  "tags": ["比较试验", "扫地机器人", "性价比"],
+  "review": {
+    "reviewer": "editorial-audit",
+    "reviewedAt": "2026-11-15",
+    "blindTestNote": "已核对 bjxx315.org.cn 原文型号、价格 1999 元与 4299 元及四星/五星评价原文。"
+  }
+}

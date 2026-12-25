@@ -12,6 +12,7 @@
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const STAGES = new Set(['pre', 'during', 'dispute']);
+const RETIRED_CHAPTER_KEYS = ['label', 'section', 'template', 'discussion', 'overview', 'serviceStandard'];
 
 const err = (list, slug, message) => list.push({ level: 'error', id: slug, message });
 const warn = (list, slug, message) => list.push({ level: 'warn', id: slug, message });
@@ -124,6 +125,12 @@ export function validateCases(cases, stage = {}) {
     if (!item.takeaway) warn(problems, slug, '缺少 takeaway（一句可迁移经验）');
     if (!item.legal) warn(problems, slug, '缺少 legal 免责声明');
     if (item.category) warn(problems, slug, 'category 应只在 render-cases.js 的 CATEGORIES 里维护，不要写在数据里');
+    for (const dead of RETIRED_CHAPTER_KEYS) {
+      if (dead in item) err(problems, slug, `存在已退役未渲染字段: ${dead}`);
+    }
+    if (item.caseIds !== undefined && (!Array.isArray(item.caseIds) || item.caseIds.some(id => !SLUG.test(String(id || ''))))) {
+      err(problems, slug, 'caseIds 必须是合法 slug 数组（指向 cases/*.json）');
+    }
   }
 
   // 处境映射里不能有指向不存在 CASE 的键

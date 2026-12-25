@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "photo-studio-bundle-upsell",
+  "status": "verified",
+  "title": "19.9 元引流写真选片连签 5 份加购单至 2.6 万余元",
+  "topicSlug": "after-sales",
+  "ruleId": "consumer-photo-unfinished",
+  "sector": "photo-studio",
+  "stage": "fulfilling",
+  "archetype": "bundle-upsell",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "低价写真 → 现场连签 5 份升级套餐协议",
+    "amount": {
+      "value": 26000,
+      "currency": "CNY",
+      "display": "¥19.9 → ¥26,000+"
+    },
+    "channel": "线下摄影门店选片室",
+    "date": "2022-03-15"
+  },
+  "claimVsReality": {
+    "claim": "19.9 元活动体验，顾问口头催促“今天不签出门作废”",
+    "reality": "被拆成五份独立协议推至 2.6 万余元；事后解除仍须付已完成部分报酬及损失",
+    "twist": "签了再反悔，已完成部分仍要扣钱；别在现场签。"
+  },
+  "clues": [
+    {
+      "surface": "费用从 19.9 元跳涨数百倍至 2.6 万余元，拆在 5 份单据里",
+      "where": "选片室协议",
+      "check": "停笔核对每张单据总金额，不签捆绑升级单"
+    },
+    {
+      "surface": "口头制造紧迫感，不给冷静思考或带走比价时间",
+      "where": "顾问话术",
+      "check": "提前声明只按原套餐看片，超出预算直接离席"
+    }
+  ],
+  "facts": [
+    {
+      "text": "最高人民法院 2022-03-15 消费维权典型案例 2 中，两名大学生被 19.9 元写真广告引流到店后连签 5 份协议合计 2.6 万余元；当天反悔要求减项遭拒后起诉，法院判解除未完成部分并退还 1.86 万元，但已完成部分报酬及解除损失仍需从本金扣除。",
+      "sourceId": "case-consumer-photo-unfinished",
+      "locator": "最高法 2022-03-15 典型案例 2"
+    }
+  ],
+  "outcome": {
+    "kind": "partial-refund",
+    "amount": {
+      "value": 18600,
+      "currency": "CNY",
+      "display": "退 ¥18,600"
+    },
+    "summary": "解除未完成部分退 1.86 万元，已完成部分仍扣费"
+  },
+  "boundary": "并非签字后所有钱都能全额退回；裁判严格区分已完成、部分履行与未履行，已拍完或修图部分通常仍需折算。",
+  "nextTimeSignal": "遇低价引流进店选片试妆，提前说清“只按原套餐”；遇连续递多张确认单催签，先停笔离席。",
+  "counterfactual": "若消费者确有 2.6 万元全套定制意愿且已核实价目清单，属自主高端消费；在预算控制目标下答案唯一为拒绝现场连签。",
+  "cardHint": {
+    "style": "receipt",
+    "stamp": "连签 5 份",
+    "note": "顾问：今天不签作废"
+  },
+  "tags": ["连环加购", "低价引流", "写真"],
+  "review": {
+    "reviewer": "editorial-audit",
+    "reviewedAt": "2026-11-15",
+    "blindTestNote": "严格依照 case-consumer-photo-unfinished 2.6万余元与退1.86万元事实撰写，未误导成全额退款。"
+  }
+}

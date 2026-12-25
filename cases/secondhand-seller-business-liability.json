@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "secondhand-seller-business-liability",
+  "status": "extracted",
+  "title": "2022年最高法消费典型案例：二手平台经营售假",
+  "topicSlug": "after-sales",
+  "ruleId": "",
+  "sector": "retail",
+  "stage": "dispute",
+  "archetype": "misrepresentation",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "2022年最高法消费典型案例：二手平台经营售假",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": "2022-03-15"
+  },
+  "claimVsReality": {
+    "claim": "卖家把耳机描述为全新正品闲置，买家收货发现是假货。法院还查明，卖家短期内用相同说法成交同款耳机40余笔。",
+    "reality": "实为经营销售，支持消费者退货及惩罚性赔偿。",
+    "twist": "实为经营销售，支持消费者退货及惩罚性赔偿。"
+  },
+  "clues": [
+    {
+      "surface": "二手平台",
+      "where": "交易/履约过程",
+      "check": "对照合同、页面留痕与官方规则核实边界"
+    }
+  ],
+  "facts": [
+    {
+      "text": "卖家把耳机描述为全新正品闲置，买家收货发现是假货。法院还查明，卖家短期内用相同说法成交同款耳机40余笔。",
+      "sourceId": "case-consumer-secondhand-business",
+      "locator": "案例9"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "实为经营销售，支持消费者退货及惩罚性赔偿。"
+  },
+  "boundary": "不把普通个人闲置卖家一概视为经营者。",
+  "nextTimeSignal": "保留交易页面、合同与沟通截图；核对原文适用前提与边界。",
+  "counterfactual": "",
+  "tags": [
+    "二手平台",
+    "经营者"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "hotel-cancel-full-penalty-dispute",
+  "status": "extracted",
+  "title": "2026年最高法消费典型案例：限时退订客房",
+  "topicSlug": "travel-booking",
+  "ruleId": "",
+  "sector": "travel-hotel",
+  "stage": "refund",
+  "archetype": "contract-imbalance",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "2026年最高法消费典型案例：限时退订客房",
+    "amount": null,
+    "channel": "最高人民法院",
+    "date": "2026-03-15"
+  },
+  "claimVsReality": {
+    "claim": "提前14日订国庆客房，两小时后因车票未购成取消。",
+    "reality": "房费1281元判退1000元，结合再销售与损失判断。",
+    "twist": "房费1281元判退1000元，结合再销售与损失判断。"
+  },
+  "clues": [
+    {
+      "surface": "格式条款",
+      "where": "交易/履约过程",
+      "check": "对照合同、页面留痕与官方规则核实边界"
+    }
+  ],
+  "facts": [
+    {
+      "text": "提前14日订国庆客房，两小时后因车票未购成取消。",
+      "sourceId": "case-consumer-hotel-cancel",
+      "locator": "案例2"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "房费1281元判退1000元，结合再销售与损失判断。"
+  },
+  "boundary": "不是取消一律全退。",
+  "nextTimeSignal": "保留交易页面、合同与沟通截图；核对原文适用前提与边界。",
+  "counterfactual": "",
+  "tags": [
+    "格式条款",
+    "退订"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "ridehail-147-fare-driver-95",
+  "status": "inbox",
+  "title": "1818黄金眼147元打车订单司机到手不足95元",
+  "topicSlug": "transport-platform-layered-fees",
+  "ruleId": "",
+  "sector": "platform",
+  "stage": "fulfilling",
+  "archetype": "unlawful-fee",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "1818黄金眼147元打车订单司机到手不足95元",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "1818黄金眼147元打车订单司机到手不足95元",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "1818黄金眼147元打车订单司机到手不足95元",
+      "sourceId": "case-1818黄金眼147元打车订单司机到手不足95元",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

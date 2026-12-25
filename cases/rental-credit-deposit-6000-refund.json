@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "rental-credit-deposit-6000-refund",
+  "status": "inbox",
+  "title": "人民法院报信用免押租车被划扣6000元平台被判退回",
+  "topicSlug": "rental",
+  "ruleId": "",
+  "sector": "rental",
+  "stage": "dispute",
+  "archetype": "unauthorized-charge",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "人民法院报信用免押租车被划扣6000元平台被判退回",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "人民法院报信用免押租车被划扣6000元平台被判退回",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "人民法院报信用免押租车被划扣6000元平台被判退回",
+      "sourceId": "case-人民法院报信用免押租车被划扣6000元平台被判退回",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

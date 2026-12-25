@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "tour-no-shopping-museum-addon",
+  "status": "verified",
+  "title": "无购物团落地后补签协议增设玉石博物馆行程",
+  "topicSlug": "travel-booking",
+  "ruleId": "consumer-tour-museum",
+  "sector": "tour",
+  "stage": "fulfilling",
+  "archetype": "bait-switch",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "张家界 5 天 4 晚 VIP 无购物团 · 落地补充协议",
+    "amount": null,
+    "channel": "落地地接社签约现场",
+    "date": "2026-06-15"
+  },
+  "claimVsReality": {
+    "claim": "出发前明确“无购物”，落地称“只参观玉石博物馆不强买”",
+    "reality": "宣传行程与实际行程不符，签“自愿补充单”会被用作同意抗辩",
+    "twist": "无购物团擅加购物点属违法，别签“自愿”同意书。"
+  },
+  "clues": [
+    {
+      "surface": "报名已确认无购物，落地却递来增加玉石博物馆的新协议",
+      "where": "地接补充协议",
+      "check": "对比报名行程截图，拒签任何“自愿增加”单据"
+    },
+    {
+      "surface": "口头承诺“只讲解不强买”",
+      "where": "带团人员话术",
+      "check": "以书面原行程为准，留存补充协议照片与沟通记录"
+    }
+  ],
+  "facts": [
+    {
+      "text": "湖南省文旅厅 2026-06-15 通报案例一中，游客购买张家界 5 天 4 晚 VIP 无购物套餐，落地与地接社签约时被增加玉石博物馆行程；执法部门认定宣传招徕与实际行程不符，没收违法所得 1,000 元、罚款 10,000 元并处罚责任人。",
+      "sourceId": "case-consumer-tour-museum",
+      "locator": "湖南省文旅厅 2026-06-15 行政执法典型案例一"
+    }
+  ],
+  "outcome": {
+    "kind": "penalty",
+    "amount": {
+      "value": 10000,
+      "currency": "CNY",
+      "display": "罚款 ¥10,000"
+    },
+    "summary": "没收违法所得 1,000 元、罚款 10,000 元"
+  },
+  "boundary": "处罚针对的是“无购物承诺与落地增加场所不符的误导行为”；通报未涉及游客是否购买玉石或玉石真假，不能据此断定所有博物馆购物均属假货。",
+  "nextTimeSignal": "报纯玩团先截存原“无购物”页面和行程表；落地遇“自愿增点”补充单绝不签字，拍照留证。",
+  "counterfactual": "若报名时已知悉并自愿选择含购物点特价团，则不构成落地隐瞒误导；在给定“事先确认无购物、落地临时补签塞入玉石博物馆”条件下唯一答案是拒签。",
+  "cardHint": {
+    "style": "contract-rider",
+    "stamp": "新增玉石馆",
+    "note": "口头：只看不强买"
+  },
+  "tags": ["无购物团", "行程变更", "虚假宣传"],
+  "review": {
+    "reviewer": "editorial-audit",
+    "reviewedAt": "2026-11-15",
+    "blindTestNote": "严格遵循 case-consumer-tour-museum 原案边界：未推定馆内玉石真假，只针对无购物承诺被塞行程。"
+  }
+}

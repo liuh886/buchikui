@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "arrival-payment-hidden-precharge",
+  "status": "verified",
+  "title": "到店支付却立即预扣全款",
+  "topicSlug": "travel-booking",
+  "ruleId": "consumer-arrival-payment",
+  "sector": "travel-hotel",
+  "stage": "pre-pay",
+  "archetype": "hidden-exception",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "境外度假酒店 · 标注“到店支付”房型",
+    "amount": {
+      "value": 2400,
+      "currency": "CNY",
+      "display": "¥2,400"
+    },
+    "channel": "旅游 App",
+    "date": "2022-03-15"
+  },
+  "claimVsReality": {
+    "claim": "房型按钮标注“到店支付”",
+    "reality": "结算绑卡后立刻全额扣款，例外藏在折叠长条款",
+    "twist": "隐藏预扣例外未显著提示，法院支持退全款。"
+  },
+  "clues": [
+    {
+      "surface": "按钮写“到店支付”，结账却要绑卡授权",
+      "where": "结算页",
+      "check": "点开退改细则核对是否存在提前全额预扣"
+    },
+    {
+      "surface": "预扣例外藏在二级弹窗底部长条款",
+      "where": "退改弹窗",
+      "check": "留存下单页面主视觉与条款截图"
+    }
+  ],
+  "facts": [
+    {
+      "text": "最高人民法院 2022-03-15 消费维权典型案例 6 中，消费者选“到店支付”境外客房后银行卡被立即扣全款，平台以长条款例外拒退；法院认定平台未显著提示重大利害关系例外，支持退还房款。",
+      "sourceId": "case-consumer-arrival-payment",
+      "locator": "最高法 2022-03-15 典型案例 6"
+    }
+  ],
+  "outcome": {
+    "kind": "refund",
+    "amount": null,
+    "summary": "法院支持退还全部房款"
+  },
+  "boundary": "前提是主标签写“到店支付”且预扣例外未显著提示；若主界面已明示不可取消并立即预扣全款，结论不同。",
+  "nextTimeSignal": "看到“到店支付”却要绑卡时，先点开退改细则查“预扣/担保”，留存下单页截图。",
+  "counterfactual": "若页面改为在主视觉位置明示“担保即全额预授权/下单即扣”，则不属隐蔽例外；在当前条件给定下答案唯一为不直接下单。",
+  "cardHint": {
+    "style": "hotel-slip",
+    "stamp": "到店支付",
+    "note": "折叠小字：可能提前全扣"
+  },
+  "tags": ["预扣款", "格式条款", "酒店"],
+  "review": {
+    "reviewer": "editorial-audit",
+    "reviewedAt": "2026-11-15",
+    "blindTestNote": "核对 case-consumer-arrival-payment 案情与边界表述，未将个案写成所有预扣均违法。"
+  }
+}

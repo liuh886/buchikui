@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "thailand-safety-tat-police-advisory",
+  "status": "inbox",
+  "title": "TATRoyalThaiPolice",
+  "topicSlug": "thailand-travel-safety",
+  "ruleId": "",
+  "sector": "safety",
+  "stage": "fulfilling",
+  "archetype": "other",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "TATRoyalThaiPolice",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "2026年5月，四名中国公民受一名中国熟人以“商务活动”为由邀请，合法入境泰国后先住在曼谷 Lat Krabang，随后被带往湄索并跨境进入缅甸",
+    "reality": "前半程正常，不代表下一程安全。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "2026年5月，四名中国公民受一名中国熟人以“商务活动”为由邀请，合法入境泰国后先住在曼谷 Lat Krabang，随后被带往湄索并跨境进入缅甸。四人被强迫参与呼叫中心诈骗，后经多方协调获释。",
+      "sourceId": "case-tatroyalthaipolice",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "前半程正常，不代表下一程安全。"
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

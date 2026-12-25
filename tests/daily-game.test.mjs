@@ -33,7 +33,8 @@ async function loadGameRuntime() {
 }
 
 test('每日 5 关内容入库与公开序列化：包含 3 否 2 是且不泄漏内部审核字段', async () => withDb(db => {
-  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v, 4);
+  assert.equal(db.prepare('SELECT max(version) AS v FROM schema_migrations').get().v, 5);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM case_cards WHERE status='verified'").get().n, 5);
   const packRow = db.prepare("SELECT id, state FROM daily_packs WHERE id='episode-001'").get();
   assert.equal(packRow.state, 'approved');
 
@@ -47,7 +48,7 @@ test('每日 5 关内容入库与公开序列化：包含 3 否 2 是且不泄�
   assert.equal(pack.levels.length, 5);
   assert.equal(pack.levels.filter(l => l.answer === 'no').length, 3);
   assert.equal(pack.levels.filter(l => l.answer === 'yes').length, 2);
-  assert.ok(pack.levels.every(l => l.observableClues.length >= 1 && l.sources.length >= 1));
+  assert.ok(pack.levels.every(l => l.caseCardId && l.cardVisual?.style && l.observableClues.length >= 1 && l.sources.length >= 1));
   assert.ok(pack.levels.every(l => !/^你是否遭遇过：/.test(l.prompt)));
 
   const serialized = JSON.stringify(daily);
@@ -72,6 +73,7 @@ test('发布闸门拦截未核验/阻塞/缺反方/全同向答案关卡并回�
     s => { s.challenges[0].counterfactual = ''; },
     s => { s.challenges[1].answerType = '已核验违法'; },
     s => { s.challenges[0].sourceIds = ['case-consumer-prepaid-retail-deduction']; },
+    s => { s.caseCards.find(c => c.id === s.challenges[0].caseCardId).status = 'extracted'; },
     s => {
       for (const ch of s.challenges) {
         ch.answer = 'no';

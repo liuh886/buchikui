@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "airport-vip-card-sales-pitch",
+  "status": "inbox",
+  "title": "检察日报机场里办尊享卡别被优惠套路了",
+  "topicSlug": "airport-sales-pitch",
+  "ruleId": "",
+  "sector": "service",
+  "stage": "pre-pay",
+  "archetype": "misrepresentation",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "检察日报机场里办尊享卡别被优惠套路了",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "检察日报机场里办尊享卡别被优惠套路了",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "检察日报机场里办尊享卡别被优惠套路了",
+      "sourceId": "case-检察日报机场里办尊享卡别被优惠套路了",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

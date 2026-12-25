@@ -30,7 +30,7 @@ test('仓库里每个 CASE 都通过 schema', async () => {
 test('每个 CASE 的 slug 都有同名源文件', async () => {
   const files = await listDataFiles();
   for (const file of files) {
-    const slug = file.split('/').pop().replace(/\.js$/, '');
+    const slug = file.split('/').pop().replace(/\.(js|json)$/, '');
     assert.match(slug, /^[a-z0-9][a-z0-9-]*$/, `无法从文件名推出合法 slug：${file}`);
   }
   const raw = await loadRawCases();
@@ -89,6 +89,12 @@ test('处境取值非法的 CASE 会被抓出来', () => {
 test('missingStage 能定位尚未补齐处境的 slug', () => {
   assert.deepEqual(missingStage([minimal], { 'demo-case': ['pre'] }), []);
   assert.deepEqual(missingStage([minimal], {}), ['demo-case']);
+});
+
+test('已退役未渲染字段会被抓出来', () => {
+  const problems = errors([{ ...minimal, template: { text: 'old' }, discussion: {} }]);
+  assert.ok(problems.some(p => /已退役未渲染字段: template/.test(p.message)));
+  assert.ok(problems.some(p => /已退役未渲染字段: discussion/.test(p.message)));
 });
 
 test('所有 sourceId 都能在语料层解析到，且解析后带官方链接', async () => {

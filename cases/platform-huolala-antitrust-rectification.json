@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "platform-huolala-antitrust-rectification",
+  "status": "inbox",
+  "title": "市场监管总局督导货拉拉落实反垄断合规整改",
+  "topicSlug": "transport-platform-layered-fees",
+  "ruleId": "",
+  "sector": "platform",
+  "stage": "fulfilling",
+  "archetype": "unlawful-fee",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "市场监管总局督导货拉拉落实反垄断合规整改",
+    "amount": null,
+    "channel": "国家市场监督管理总局",
+    "date": "2026-06-18"
+  },
+  "claimVsReality": {
+    "claim": "交通运输部等部门要求互联网道路货运平台合理确定并公示计价、竞价和派单规则，不得诱导货主不合理压价或司机恶性低价竞争。2026年市场监管总局又明确",
+    "reality": "市场监管总局要求货拉拉停止利用算法不合理压低运价，常态化公示计价规则及运价涨降理由。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "交通运输部等部门要求互联网道路货运平台合理确定并公示计价、竞价和派单规则，不得诱导货主不合理压价或司机恶性低价竞争。2026年市场监管总局又明确要求货拉拉停止利用算法不合理压低货运价格，公平合理运用调价算法，并公示计价规则和运价涨降理由。",
+      "sourceId": "case-督导货拉拉落实反垄断合规整改",
+      "locator": "官方合规整改督导通报，不是行政处罚决定或法院判决；具体要求针对被督导平台，不直接证明任意报价属于垄断或价格违法。"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "市场监管总局要求货拉拉停止利用算法不合理压低运价，常态化公示计价规则及运价涨降理由。"
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

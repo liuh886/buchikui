@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "rental-private-car-downtime-denied-zh",
+  "status": "inbox",
+  "title": "珠海市香洲区人民法院非营运车辆用于出租停运费未获支持",
+  "topicSlug": "rental",
+  "ruleId": "",
+  "sector": "rental",
+  "stage": "dispute",
+  "archetype": "unlawful-fee",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "珠海市香洲区人民法院非营运车辆用于出租停运费未获支持",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "珠海市香洲区人民法院非营运车辆用于出租停运费未获支持",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "珠海市香洲区人民法院非营运车辆用于出租停运费未获支持",
+      "sourceId": "law-珠海市香洲区人民法院非营运车辆用于出租停运费未获支持",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

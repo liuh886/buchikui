@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "auction-regret-bid-1130k-diff",
+  "status": "inbox",
+  "title": "福州晚报悔拍男子被判赔113万余元差价",
+  "topicSlug": "alibaba-auction-trap",
+  "ruleId": "",
+  "sector": "auction",
+  "stage": "dispute",
+  "archetype": "contract-imbalance",
+  "polarity": "caution",
+  "snapshot": {
+    "item": "福州晚报悔拍男子被判赔113万余元差价",
+    "amount": null,
+    "channel": "",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "福州晚报悔拍男子被判赔113万余元差价",
+    "reality": "待补充原案核验结论与事实边界。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "福州晚报悔拍男子被判赔113万余元差价",
+      "sourceId": "case-福州晚报悔拍男子被判赔113万余元差价",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": ""
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

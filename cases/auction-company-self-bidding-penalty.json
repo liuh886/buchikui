@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "auction-company-self-bidding-penalty",
+  "status": "inbox",
+  "title": "无锡市市场监管局拍卖公司参与自己组织的竞价",
+  "topicSlug": "alibaba-auction-trap",
+  "ruleId": "",
+  "sector": "auction",
+  "stage": "fulfilling",
+  "archetype": "misrepresentation",
+  "polarity": "trap",
+  "snapshot": {
+    "item": "无锡市市场监管局拍卖公司参与自己组织的竞价",
+    "amount": null,
+    "channel": "全国人民代表大会常务委员会",
+    "date": ""
+  },
+  "claimVsReality": {
+    "claim": "拍卖人及其工作人员不得参与自己组织的拍卖，也不得委托他人代为竞买；委托人同样不得参与竞买或委托他人代为竞买。无锡已有拍卖公司自己下场竞价，被法院",
+    "reality": "组织拍卖的人，不能自己下场竞价。",
+    "twist": ""
+  },
+  "clues": [],
+  "facts": [
+    {
+      "text": "拍卖人及其工作人员不得参与自己组织的拍卖，也不得委托他人代为竞买；委托人同样不得参与竞买或委托他人代为竞买。无锡已有拍卖公司自己下场竞价，被法院认定价格欺诈并判三倍赔偿的情形。",
+      "sourceId": "case-无锡市市场监管局拍卖公司参与自己组织的竞价",
+      "locator": "原文见来源记录"
+    }
+  ],
+  "outcome": {
+    "kind": "pending",
+    "amount": null,
+    "summary": "组织拍卖的人，不能自己下场竞价。"
+  },
+  "boundary": "",
+  "nextTimeSignal": "",
+  "counterfactual": "",
+  "tags": []
+}

@@ -8,6 +8,7 @@ import {loadCases,loadRawCases} from '../prerender-cases.mjs';
 import {loadEditorialRules,joinRule} from '../build-authority.mjs';
 import {validatePortraitPublication,publicPortrait,questionnaireVersion} from './portrait-content.mjs';
 import {loadChallengeSeed,populateChallengeTables,publicDailyContent} from './challenge-content.mjs';
+import {loadCaseCards,populateCaseCardTables} from './case-card-schema.mjs';
 
 export const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 export const DATABASE=path.join(ROOT,'data','content.sqlite');
@@ -16,11 +17,11 @@ const readJson=async file=>JSON.parse(await readFile(path.join(ROOT,file),'utf8'
 const publicFields=['id','caseSlug','ruleId','realCaseId','origin','mode','decisionType','stage','action'];
 
 export async function loadContentSeed(){
-  const [corpus,topics,rules,game,retired,raw,portrait,challengeSeed]=await Promise.all([
-    loadCorpus(),loadCases(),loadEditorialRules(),readJson('editorial/game-content.json'),readJson('editorial/retired-questions.json'),loadRawCases(),readJson('editorial/consumer-portraits.json'),loadChallengeSeed()
+  const [corpus,topics,rules,game,retired,raw,portrait,challengeSeed,caseCards]=await Promise.all([
+    loadCorpus(),loadCases(),loadEditorialRules(),readJson('editorial/game-content.json'),readJson('editorial/retired-questions.json'),loadRawCases(),readJson('editorial/consumer-portraits.json'),loadChallengeSeed(),loadCaseCards()
   ]);
   const topicSources=raw.cases.flatMap(topic=>(topic.sources||[]).map(s=>({topic:topic.slug,sourceId:s.sourceId})));
-  return {sources:[...corpus.values()],topics,topicSources,editorial:rules.editorial,questions:[...game.questions,...retired],journeys:game.journeys,portrait,challenges:challengeSeed.challenges,packsConfig:challengeSeed.packsConfig};
+  return {sources:[...corpus.values()],topics,topicSources,editorial:rules.editorial,questions:[...game.questions,...retired],journeys:game.journeys,portrait,caseCards,challenges:challengeSeed.challenges,packsConfig:challengeSeed.packsConfig};
 }
 
 export function validateQuestion(q){
@@ -92,7 +93,8 @@ export async function populateDatabase(db,seed){
     const ruleMap=new Map();
     for(const [slug,item] of Object.entries(seed.editorial)) for(const r of item.rules||[]) ruleMap.set(`${slug}/${r.id}`,r);
     const companions=new Set((seed.portrait?.portraits||[]).map(p=>p.id));
-    const {packsConfig}=populateChallengeTables(db,{challenges:seed.challenges||[],packsConfig:seed.packsConfig},{corpus,topics:topicSlugs,ruleMap,companions});
+    const caseCardMap=populateCaseCardTables(db,seed.caseCards||[],{corpus,topics:topicSlugs,ruleMap});
+    const {packsConfig}=populateChallengeTables(db,{challenges:seed.challenges||[],packsConfig:seed.packsConfig},{corpus,topics:topicSlugs,ruleMap,companions,caseCardMap});
     db.prepare('INSERT INTO daily_publications VALUES (1,?)').run(json({defaultPackId:packsConfig.defaultPackId||'',schedule:packsConfig.schedule||[]}));
     if(db.prepare('PRAGMA foreign_key_check').all().length) throw new Error('内容关系校验失败');
     db.exec('COMMIT');
@@ -142,6 +144,7 @@ export function databaseStats(db){
     rules:db.prepare('SELECT count(*) AS n FROM authority_rules').get().n,
     questions:db.prepare('SELECT review_state,count(*) AS count FROM questions GROUP BY review_state').all(),
     casesByReview:db.prepare('SELECT review_state,count(*) AS count FROM real_cases GROUP BY review_state').all(),
+    caseCards:db.prepare('SELECT status,count(*) AS count FROM case_cards GROUP BY status').all(),
     challenges:db.prepare('SELECT state,count(*) AS count FROM challenges GROUP BY state').all(),
     dailyPacks:db.prepare('SELECT state,count(*) AS count FROM daily_packs GROUP BY state').all()
   };

@@ -16,7 +16,7 @@ import { buildFacets } from './facets.mjs';
 import { readDatabaseTopics } from './lib/content-db.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const HEADER='// 生成文件：请编辑 editorial/cases/<slug>.js 与 editorial/rules.js，再运行 npm run build。';
+const HEADER='// 生成文件：请编辑 editorial/chapters/<slug>.json 与 editorial/rules.js，再运行 npm run build。';
 
 export async function buildBundle(){
   const {authority,render,stage}=await loadRuntime();

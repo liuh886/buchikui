@@ -5,7 +5,8 @@
 import { mkdir, copyFile, readdir, stat, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prerender, prerenderNotFound, buildSitemap } from './prerender-cases.mjs';
+import { prerender, prerenderNotFound, buildSitemap, DEFAULT_SITE, SITE } from './prerender-cases.mjs';
+import { readFile } from 'node:fs/promises';
 import { SITE_FILES, GENERATED_FILES, SITE_DIRS, FORBIDDEN_IN_ARTIFACT } from './lib/site-manifest.mjs';
 import {portraitAssets} from './lib/portrait-assets.mjs';
 
@@ -18,6 +19,13 @@ export async function prepareSite(target) {
 
   for (const file of [...SITE_FILES, ...GENERATED_FILES]) {
     await copyFile(path.join(root, file), path.join(site, file));
+  }
+  if (SITE !== DEFAULT_SITE) {
+    for (const file of ['index.html', 'robots.txt']) {
+      const targetFile = path.join(site, file);
+      const rewritten = (await readFile(targetFile, 'utf8')).replaceAll(DEFAULT_SITE, SITE);
+      await writeFile(targetFile, rewritten, 'utf8');
+    }
   }
   const portraitDir=path.join(site,'portraits');
   await mkdir(portraitDir,{recursive:true});

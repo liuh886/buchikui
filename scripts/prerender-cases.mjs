@@ -6,7 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { buildFacets } from './facets.mjs';
 import { loadCorpus, sourceTitle } from './lib/corpus.mjs';
 
-export const SITE='https://liuh886.github.io/buchikui';
+export const DEFAULT_SITE='https://liuh886.github.io/buchikui';
+export function normalizeSiteUrl(raw=process.env.SITE_URL||DEFAULT_SITE){
+  const trimmed=String(raw||DEFAULT_SITE).trim().replace(/\/+$/,'');
+  const parsed=new URL(trimmed);
+  if(parsed.protocol!=='https:'&&parsed.protocol!=='http:') throw new Error(`Invalid SITE_URL protocol: ${trimmed}`);
+  return trimmed;
+}
+export const SITE=normalizeSiteUrl();
 export const BASE_PATH=`${new URL(SITE).pathname.replace(/\/$/,'')}/`;
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const CASES_DIR='editorial/cases';
@@ -160,7 +167,7 @@ function replaceJsonLd(html,data){
 export async function prerender(outDir){
   const {cases,render,authority,stage}=await loadRuntime();
   const facets=buildFacets(cases,authority,render.CATEGORIES,stage);
-  const shell=await readFile(path.join(root,'index.html'),'utf8');
+  const shell=(await readFile(path.join(root,'index.html'),'utf8')).replaceAll(DEFAULT_SITE,SITE);
   const outputs=[];
   for(const item of cases){
     const canonical=`${SITE}/c/${item.slug}/`;
@@ -203,7 +210,7 @@ export async function prerender(outDir){
 
 export async function prerenderNotFound(outDir){
   const {render}=await loadRuntime();
-  const shell=await readFile(path.join(root,'index.html'),'utf8');
+  const shell=(await readFile(path.join(root,'index.html'),'utf8')).replaceAll(DEFAULT_SITE,SITE);
   const body=render.missingHtml(BASE_PATH);
   let page=shell
     .replace(/<title>.*?<\/title>/,`<title>页面不存在｜不吃亏</title>`)

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "buchikui",
+  "compatibility_date": "2026-12-26",
+  "workers_dev": false,
+  "assets": {
+    "directory": "_site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "buchikui.zhihaol.eu.org",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

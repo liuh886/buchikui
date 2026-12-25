@@ -1,5 +1,6 @@
 # 发布产物，由 scripts/prepare-site.mjs 生成，不入库。
 _site/
+.wrangler/
 data/*.sqlite
 data/*.sqlite.*
 

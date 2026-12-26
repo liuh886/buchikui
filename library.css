@@ -14,3 +14,7 @@
 .library-result>p:not(.library-result-context){margin:10px 0;color:var(--ink-soft);font-size:15px;line-height:1.8}
 .library-result-link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px;text-underline-offset:4px}
 .reminder-row{scroll-margin-top:24px}
+body[data-page="library"] .header-nav,body[data-page="case"] .header-nav{gap:6px 8px}
+body[data-page="library"] .header-nav a,body[data-page="case"] .header-nav a{position:relative;min-height:36px;padding:0 13px;border-radius:999px;border:1.5px solid #d5c7af;background:rgba(255,253,246,.82);font-family:var(--font-sans);font-size:13px;font-weight:700;color:var(--ink-soft);transition:border-color .14s,color .14s}
+body[data-page="library"] .header-nav a::after,body[data-page="case"] .header-nav a::after{content:"";position:absolute;inset:-5px}
+body[data-page="library"] .header-nav a:hover,body[data-page="case"] .header-nav a:hover{text-decoration:none;border-color:var(--ink);color:var(--ink)}

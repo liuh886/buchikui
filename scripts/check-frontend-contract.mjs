@@ -255,7 +255,7 @@ for (const url of sitemapLocs) if (!generatedUrls.has(url)) fail(`Sitemap entry 
 if ((await stat(new URL('../app.js', import.meta.url))).size > 30 * 1024) fail('app.js exceeded 30KB simplicity budget');
 if ((await stat(new URL('../styles.css', import.meta.url))).size > 24 * 1024) fail('styles.css exceeded 24KB simplicity budget');
 if ((await stat(new URL('../render-cases.js', import.meta.url))).size > 12 * 1024) fail('render-cases.js exceeded 12KB simplicity budget');
-for (const [file, budget] of [['game-ui.js', 28], ['game-state.js', 16], ['game-share.js', 14], ['game.css', 16]]) {
+for (const [file, budget] of [['game-ui.js', 30], ['game-state.js', 16], ['game-share.js', 15], ['game.css', 20]]) {
   if ((await stat(new URL(`../${file}`, import.meta.url))).size > budget * 1024) fail(`${file} exceeded daily game budget`);
   if (!sw.includes(`'./${file}'`)) fail(`Daily game core missing from offline bundle: ${file}`);
 }

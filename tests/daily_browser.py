@@ -104,8 +104,48 @@ def main():
             page.on('console', lambda msg: console_errors.append(msg.text) if msg.type == 'error' else None)
 
             page.goto(BASE_URL, wait_until='networkidle')
+
+            # Easter Egg B: 3-tap pack badge opens hidden 6th companion (cloud) dialog
+            badge = page.locator('[data-action="pack-badge-tap"]')
+            badge.click()
+            badge.click()
+            badge.click()
+            cloud_dialog = page.locator('#dailyCloudDialog')
+            expect(cloud_dialog).to_be_visible()
+            cloud_ok = page.evaluate('''() => {
+              const img = document.querySelector('#dailyCloudDialog img');
+              return Boolean(img && img.complete && img.naturalWidth > 0);
+            }''')
+            assert cloud_ok, 'Hidden cloud companion image failed to load'
+            if shot_dir:
+                page.wait_for_timeout(200)
+                page.screenshot(path=str(shot_dir / 'easter-cloud-390x844.png'), full_page=False)
+            cloud_dialog.locator('[data-action="close-cloud"]').click()
+            expect(cloud_dialog).not_to_be_visible()
+
+            # Easter Egg A: Mascot whisper tap shows bubble and toggles closed
+            page.locator('[data-action="mascot-whisper"]').click()
+            whisper = page.locator('.d-wh')
+            expect(whisper).to_be_visible()
+            assert len(whisper.inner_text().strip()) > 6, 'Mascot whisper text empty'
+            if shot_dir:
+                page.wait_for_timeout(200)
+                page.screenshot(path=str(shot_dir / 'whisper-l1-390x844.png'), full_page=False)
+            w_box = whisper.bounding_box()
+            a_box = page.locator('.daily-artifact').bounding_box()
+            assert w_box and a_box and w_box['y'] + w_box['height'] <= a_box['y'] + 2, f'Whisper overlaps artifact: {w_box} vs {a_box}'
+            page.locator('[data-action="mascot-whisper"]').click()
+            expect(whisper).to_be_hidden()
+
             for idx, ans in enumerate(expected_answers):
                 expect(page.locator('.daily-step-count')).to_contain_text(f'{idx + 1} / 5')
+                # Verify pre-decision price and stamp never leak verdict red/green
+                if idx in (0, 1):
+                    price_color = page.evaluate('''() => getComputedStyle(document.querySelector('.daily-art-price')).color''')
+                    stamp_color = page.evaluate('''() => getComputedStyle(document.querySelector('.d-is')).color''')
+                    forbidden = {'rgb(196, 58, 47)', 'rgb(30, 110, 76)'}
+                    assert price_color not in forbidden, f'Color spoiler on L{idx + 1} price: {price_color}'
+                    assert stamp_color not in forbidden, f'Color spoiler on L{idx + 1} stamp: {stamp_color}'
                 if shot_dir and idx in (1, 2, 3, 4):
                     page.wait_for_timeout(320)
                     page.screenshot(path=str(shot_dir / f'play-l{idx + 1}-390x844.png'), full_page=False)
@@ -114,9 +154,13 @@ def main():
                 else:
                     page.locator(f'[data-choice="{ans}"]').click()
                 expect(page.locator('.daily-reveal-box.is-hit')).to_be_visible()
-                if shot_dir and idx == 0:
+                if idx == 0:
+                    expect(page.locator('.daily-verdict-badge')).to_contain_text('识破！+1')
+                elif idx == 1:
+                    expect(page.locator('.daily-verdict-badge')).to_contain_text('眼光准！+1')
+                if shot_dir and idx in (0, 1):
                     page.wait_for_timeout(320)
-                    page.screenshot(path=str(shot_dir / 'reveal-l1-beat1-390x844.png'), full_page=False)
+                    page.screenshot(path=str(shot_dir / f'reveal-l{idx + 1}-beat1-390x844.png'), full_page=False)
                 expect(page.locator('[data-action="expand-reveal"]')).to_be_visible()
                 page.locator('[data-action="expand-reveal"]').click()
                 expect(page.locator('.daily-reveal-stage2')).to_be_visible()
@@ -133,11 +177,30 @@ def main():
 
             expect(page.locator('.daily-result')).to_be_visible()
             expect(page.locator('.daily-score-num')).to_contain_text('5')
+            expect(page.locator('.d-ps')).to_contain_text('手账满贯')
             assert '仅作本期通关纪念与分享装饰' not in page.content(), 'Companion boilerplate note should not render'
             assert_no_overflow(page, 'result 390x844')
-            assert_hit_targets(page, ['.daily-result-actions .daily-btn', '.daily-clue-submit .daily-btn'])
+            assert_hit_targets(page, ['.daily-result-actions .daily-btn', '.daily-clue-submit .daily-btn', '.daily-grid-cell'])
+            thumbs_ok = page.evaluate('''() => {
+              const imgs = [...document.querySelectorAll('.d-gt')];
+              return imgs.length === 5 && imgs.every(img => img.complete && img.naturalWidth > 0);
+            }''')
+            assert thumbs_ok, 'Result grid companion thumbnails failed to load'
             if shot_dir:
+                page.wait_for_timeout(250)
                 page.screenshot(path=str(shot_dir / 'result-390x844.png'), full_page=False)
+
+            # Clicking a result grid cell jumps to review that level and returns cleanly to results
+            page.locator('[data-review-index="1"]').click()
+            expect(page.locator('.daily-step-count')).to_contain_text('2 / 5')
+            expect(page.locator('[data-action="next-step"]')).to_contain_text('看本期成绩')
+            page.locator('[data-action="next-step"]').click()
+            expect(page.locator('.daily-result')).to_be_visible()
+
+            # Check 320px result overflow
+            page.set_viewport_size({'width': 320, 'height': 640})
+            assert_no_overflow(page, 'result 320x640')
+            page.set_viewport_size({'width': 390, 'height': 844})
 
             # Companion image must actually load
             img_ok = page.evaluate('''() => {
@@ -155,6 +218,8 @@ def main():
                 dialog.locator('[data-action="download"]').click()
             dl = dl_info.value
             assert dl.suggested_filename.endswith('.png'), f'Unexpected filename: {dl.suggested_filename}'
+            if shot_dir:
+                dl.save_as(str(shot_dir / 'share-card-5of5.png'))
             dialog.locator('.daily-share-close').click()
             expect(dialog).not_to_be_visible()
 
@@ -162,10 +227,14 @@ def main():
             page.goto(f'{BASE_URL}?view=library', wait_until='networkidle')
             expect(page.locator('.library-book')).to_be_visible()
             assert_no_overflow(page, 'library 390x844')
+            if shot_dir:
+                page.screenshot(path=str(shot_dir / 'library-390x844.png'), full_page=False)
             page.locator('.library-book a[href*="/c/"]').first.click()
             page.wait_for_load_state('networkidle')
             expect(page.locator('.case-page')).to_be_visible()
             assert_no_overflow(page, 'case chapter 390x844')
+            if shot_dir:
+                page.screenshot(path=str(shot_dir / 'case-390x844.png'), full_page=False)
             expect(page.locator('a', has_text='返回挑战').first).to_be_visible()
             ctx.close()
 
